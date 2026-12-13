@@ -15,6 +15,15 @@ conda install -c conda-forge "ffmpeg>=4,<9"   # shared FFmpeg 4-8 for torchcodec
 pip install -r requirements.txt
 ```
 
+On a machine without a GPU, or to run only the batch pipeline, install the light set instead. It has no torch, pyannote or faster-whisper, so `diarize.py` and `transcripter.py` won't run and transcripts come out as `start, text`. ffmpeg can be any build here:
+
+```bash
+conda create -n transcripter python=3.12
+conda activate transcripter
+conda install -c conda-forge ffmpeg
+pip install -r requirements-batch.txt
+```
+
 Also required:
 - A GCP service account key file, with `KEY_FILE`, `PROJECT_ID`, `PROJECT_NUMBER` and `BUCKET` set in `.env` (copy `.env.example`)
 - A GCS bucket you can read and write
