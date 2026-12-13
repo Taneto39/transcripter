@@ -50,6 +50,8 @@ python diarize.py <file or glob>        # writes output/{recording}_diarization.
 
 If that file exists when you run `download`, each word gets the speaker active at its start time, segments also break on speaker changes, and the CSV becomes `start, speaker, text`. Without it you get `start, text`. Diarize each recording separately: two devices recording the same meeting don't share a timeline.
 
+`download` also checks the transcript for stretches of more than 60 s without any words. chirp_3 occasionally drops several minutes of a chunk, so each such gap is printed as a `WARNING` with its time range. With a diarization file, only gaps that contain at least 20 s of speech are reported. Re-sending a dropped span as short clips (~90 s) usually recovers the text. Words that chirp_3 timestamps past the end of their chunk are placed right after the preceding word instead of at the end of the CSV.
+
 Diarization needs a HuggingFace token with access to gated repos, after accepting the terms of [pyannote/speaker-diarization-3.1](https://huggingface.co/pyannote/speaker-diarization-3.1) and [pyannote/segmentation-3.0](https://huggingface.co/pyannote/segmentation-3.0). Put it in `.env` (see `.env.example`) or set `HF_TOKEN`.
 
 ## Local pipeline (offline)

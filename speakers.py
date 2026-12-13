@@ -34,6 +34,18 @@ class SpeakerLookup:
         self.turns = sorted(turns)
         self.starts = [t[0] for t in self.turns]
 
+    def speech_between(self, start, end):
+        """Seconds within [start, end] covered by at least one turn (overlapping turns count once)."""
+        total, covered_to = 0.0, start
+        for s, e, _ in self.turns:  # sorted by start
+            if s >= end:
+                break
+            s, e = max(s, covered_to), min(e, end)
+            if e > s:
+                total += e - s
+                covered_to = e
+        return total
+
     def at(self, t):
         if not self.turns:
             return "Unknown"
