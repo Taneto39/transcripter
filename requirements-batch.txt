@@ -1,0 +1,13 @@
+# Batch pipeline only (pipeline.py upload/send/status/download), for machines without a GPU.
+# No torch, pyannote or faster-whisper: diarize.py and transcripter.py won't run, and download
+# writes `start, text` CSVs without speakers.
+#
+#   conda create -n transcripter python=3.12
+#   conda activate transcripter
+#   conda install -c conda-forge ffmpeg   # any version; batch_upload.py only runs it as a command
+#   pip install -r requirements-batch.txt
+#
+# tkinter (file dialog) ships with the standard Python installer.
+google-cloud-speech>=2.27
+google-cloud-storage>=2.18
+google-auth>=2.30
